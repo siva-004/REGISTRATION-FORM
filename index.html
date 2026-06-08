@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+
+    <div class="bg-white p-8 rounded-lg shadow-md w-96">
+        <h2 class="text-2xl font-bold text-center mb-6">
+            Registration Form
+        </h2>
+
+        <form id="registrationForm">
+            <!-- Name -->
+            <div class="mb-4">
+                <label class="block mb-2 font-medium">Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                <p id="nameError" class="text-red-500 text-sm mt-1"></p>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-4">
+                <label class="block mb-2 font-medium">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                <p id="emailError" class="text-red-500 text-sm mt-1"></p>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-4">
+                <label class="block mb-2 font-medium">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                <p id="passwordError" class="text-red-500 text-sm mt-1"></p>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+                type="submit"
+                id="submitBtn"
+                disabled
+                class="w-full bg-blue-600 text-white py-2 rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed"
+            >
+                Register
+            </button>
+        </form>
+    </div>
+
+    <script>
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const submitBtn = document.getElementById("submitBtn");
+
+        function validateForm() {
+            let isValid = true;
+
+            // Name Validation
+            if (nameInput.value.trim() === "") {
+                document.getElementById("nameError").textContent =
+                    "Name is required";
+                isValid = false;
+            } else {
+                document.getElementById("nameError").textContent = "";
+            }
+
+            // Email Validation
+            const emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(emailInput.value.trim())) {
+                document.getElementById("emailError").textContent =
+                    "Enter a valid email address";
+                isValid = false;
+            } else {
+                document.getElementById("emailError").textContent = "";
+            }
+
+            // Password Validation
+            if (passwordInput.value.length < 6) {
+                document.getElementById("passwordError").textContent =
+                    "Password must be at least 6 characters";
+                isValid = false;
+            } else {
+                document.getElementById("passwordError").textContent = "";
+            }
+
+            submitBtn.disabled = !isValid;
+        }
+
+        // Real-time Validation
+        nameInput.addEventListener("input", validateForm);
+        emailInput.addEventListener("input", validateForm);
+        passwordInput.addEventListener("input", validateForm);
+
+        // Form Submission
+        document.getElementById("registrationForm")
+            .addEventListener("submit", function (e) {
+                e.preventDefault();
+                alert("Registration Successful!");
+            });
+    </script>
+
+</body>
+</html>
